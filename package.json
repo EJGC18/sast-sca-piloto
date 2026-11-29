@@ -1,0 +1,18 @@
+{
+  "name": "sast-sca-piloto",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API de demostración con fallos intencionales para la prueba piloto SAST/SCA",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.15",
+    "minimist": "1.2.0",
+    "jsonwebtoken": "8.5.1",
+    "sqlite3": "5.1.7"
+  }
+}
