@@ -1,5 +1,7 @@
 const express = require('express');
 const db = require('./db');
+const path = require('path');
+const fs = require('fs');
 
 const app = express();
 
@@ -17,6 +19,11 @@ app.get('/usuarios', (req, res) => {
 
 app.get('/saludo', (req, res) => {
   res.send('<h1>Hola ' + req.query.nombre + '</h1>');
+});
+
+app.get('/archivo', (req, res) => {
+  const ruta = path.join(__dirname, '..', 'files', req.query.nombre);
+  res.send(fs.readFileSync(ruta, 'utf8'));
 });
 
 if (require.main === module) {
