@@ -18,7 +18,7 @@ jobs:
     name: CodeQL (SAST)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
@@ -36,7 +36,7 @@ jobs:
     name: Semgrep CE (SAST)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pip install semgrep
       - run: semgrep scan --config p/javascript --config p/owasp-top-ten --sarif --output semgrep.sarif --metrics off
         continue-on-error: true
@@ -50,7 +50,7 @@ jobs:
     name: npm audit (SCA)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -67,7 +67,7 @@ jobs:
     name: OWASP Dependency-Check (SCA)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dependency-check/Dependency-Check_Action@main
         continue-on-error: true
         with:
@@ -88,7 +88,7 @@ jobs:
     needs: [codeql, semgrep, npm-audit, dependency-check]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with:
           path: descargas
