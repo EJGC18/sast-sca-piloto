@@ -7,6 +7,14 @@ app.get('/health', (req, res) => {
   res.json({ ok: true });
 });
 
+app.get('/usuarios', (req, res) => {
+  const consulta = "SELECT id, name FROM users WHERE name = '" + req.query.nombre + "'";
+  db.all(consulta, (err, filas) => {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json(filas);
+  });
+});
+
 if (require.main === module) {
   app.listen(3000);
 }
