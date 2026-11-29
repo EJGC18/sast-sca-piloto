@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   security-events: write
   actions: read
 
@@ -81,3 +81,32 @@ jobs:
         with:
           name: dependency-check-report
           path: reports
+
+  publicar-resultados:
+    name: Publicar resultados
+    if: github.event_name != 'pull_request' && always()
+    needs: [codeql, semgrep, npm-audit, dependency-check]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: descargas
+      - name: Guardar en la rama resultados
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          destino="ejecucion-${{ github.run_number }}"
+          git fetch origin resultados || true
+          if git show-ref --verify --quiet refs/remotes/origin/resultados; then
+            git checkout -B resultados origin/resultados
+          else
+            git checkout --orphan resultados
+            git rm -rf . > /dev/null 2>&1 || true
+          fi
+          mkdir -p "$destino"
+          cp -r descargas/. "$destino"/
+          echo "commit=${{ github.sha }} fecha=$(date -u +%Y-%m-%dT%H:%M:%SZ) evento=${{ github.event_name }}" > "$destino/metadatos.txt"
+          git add "$destino"
+          git commit -m "Resultados de la ejecución ${{ github.run_number }}"
+          git push origin resultados
