@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('./db');
+const crypto = require('crypto');
 const { exec } = require('child_process');
 const path = require('path');
 const fs = require('fs');
@@ -31,6 +32,11 @@ app.get('/ping', (req, res) => {
   exec('ping -c 1 ' + req.query.host, (err, salida) => {
     res.send(salida);
   });
+});
+
+app.get('/hash', (req, res) => {
+  const hash = crypto.createHash('md5').update(String(req.query.clave)).digest('hex');
+  res.json({ hash });
 });
 
 if (require.main === module) {
