@@ -1,5 +1,6 @@
 const express = require('express');
 const db = require('./db');
+const { exec } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
@@ -24,6 +25,12 @@ app.get('/saludo', (req, res) => {
 app.get('/archivo', (req, res) => {
   const ruta = path.join(__dirname, '..', 'files', req.query.nombre);
   res.send(fs.readFileSync(ruta, 'utf8'));
+});
+
+app.get('/ping', (req, res) => {
+  exec('ping -c 1 ' + req.query.host, (err, salida) => {
+    res.send(salida);
+  });
 });
 
 if (require.main === module) {
