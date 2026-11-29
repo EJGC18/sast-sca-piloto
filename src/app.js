@@ -15,6 +15,10 @@ app.get('/usuarios', (req, res) => {
   });
 });
 
+app.get('/saludo', (req, res) => {
+  res.send('<h1>Hola ' + req.query.nombre + '</h1>');
+});
+
 if (require.main === module) {
   app.listen(3000);
 }
